@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html class="han-la">
+  <head>
+    <meta charset="utf-8">
+    <!-- From © neoFelhz's Spectre GitHub: https://github.com/neoFelhz/hexo-theme-spectre/ -->
+    <!-- Meta & Title & Info -->
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1">
+<meta name="renderer" content="webkit">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<meta name="theme-color" content="#16a085">
+<!-- Blue #448AFF -->
+<!-- Title -->
+
+<title>Archive: 2026/1 | noah</title>
+
+<!-- Favicons -->
+<link rel="icon shortcut" type="image/ico" href="/img/plant.png">
+<link rel="icon" href="/img/plant.png">
+
+
+
+    <!-- Import CSS -->
+    
+<link rel="stylesheet" href="/css/bootstrap.min.css">
+
+    
+<link rel="stylesheet" href="/css/flat-ui.min.css">
+
+    
+<link rel="stylesheet" href="/fonts/material-design-iconic-font.min.css">
+
+    
+<link rel="stylesheet" href="/css/mori.css">
+
+    
+<link rel="stylesheet" href="/css/mori-mobile.css">
+
+    
+
+    <!-- RSS -->
+    
+
+    
+        <link rel="alternate" type="application/atom+xml" href="/atom.xml">
+    
+
+
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+<body>
+  
+<header class="container">
+  <a href="http://example.com">
+    <h1 style="color: #34495e;">noah</h1>
+  </a>
+  <p class="description"></p>
+  <hr>
+</header>
+
+
+  <div id="main" class="container">
+  <div id="main-page" role="main" style="display: none;">
+      <article>
+        <!-- 标签 -->
+        <h5 style="color:#34495e">Tags</h5>
+        <div class="post-tags">
+          <ul class="tags-list">
+          
+            
+          
+          </ul>
+        </div>
+        <!-- 文章归档 -->
+        <h5 style="color:#34495e">Posts</h5>
+        <div class="post-archive">
+          <div id="archives">
+            
+            
+            
+
+            
+              
+
+              <section id="year_2026" style="overflow:hidden">
+                <h5>
+                  <a title="Click me" 
+                     style="color:#34495e"
+                     data-toggle="collapse"
+                     href="#archive_2026"
+                     aria-expanded="false"
+                     aria-controls="2026">
+                     2026
+                  </a>
+                </h5>
+                <div id="archive_2026" class="collapse in">
+                  
+                    
+                      <div class="arc-t">
+                        <div class="arc-tile">
+                          <small><a href="/2026/01/12/hello-world/" target="_blank">Hello World</a></small>
+                          <br>
+                          <span class="arc-date">2026-01-12</span>
+                        </div>
+                      </div>
+                    
+                  
+                </div>
+              </section>
+            
+          </div>
+        </div>
+      </article>
+  </div>
+</div>
+
+  <footer id="footer" class="container" style="display:none;">
+  <hr>
+  <p>&copy; 2026 <a href="http://example.com">noah</a>.
+  Using <a target="_blank" href="https://hexo.io/">Hexo</a> & <a target="_blank" href="https://github.com/Anapopo/Moricolor-for-Hexo/">Moricolor</a>
+  
+  
+  
+  
+  / <a href="/atom.xml">RSS</a>
+  
+  </p>
+</footer>
+
+<!-- Hitokoto -->
+
+
+<!-- Load other scripts -->
+
+  <!-- scripts list from theme config.yml -->
+  
+    <script src="/js/vendor/jquery.min.js"></script>
+  
+    <script src="/js/vendor/bootstrap.js"></script>
+  
+    <script src="/js/flat-ui.min.js"></script>
+  
+
+<script src="/js/text-autospace.min.js"></script>
+
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.jQuery) {
+    $("#main-posts").fadeIn(800);
+    $("#main-index").fadeIn(800);
+    $("#main-archive").fadeIn(800);
+    $("#main-tag").fadeIn(800);
+    $("#main-post").fadeIn(500);
+    $(".post-nav").fadeIn(800);
+    $("#main-page").fadeIn(500);
+    $("#pagenav").fadeIn(800);
+    $("#main-bottom").fadeIn(1200);
+    $("#bottomtools").fadeIn(1200);
+    $("#comments").fadeIn(1000);
+    $("#footer").fadeIn(1200);
+  } else {
+    const showSelectors = [
+      "#main-posts",
+      "#main-index",
+      "#main-archive",
+      "#main-tag",
+      "#main-post",
+      "#main-page",
+      "#pagenav",
+      "#main-bottom",
+      "#bottomtools",
+      "#comments",
+      "#footer"
+    ]
+    showSelectors.forEach(selector => {
+      const el = document.querySelector(selector)
+      if (el) el.style.display = ''
+    })
+    document.querySelectorAll('.post-nav').forEach(el => {
+      el.style.display = ''
+    })
+  }
+
+  document.querySelectorAll('.post-content figure.highlight pre').forEach(e=>{
+    let lines = e.querySelectorAll('.line')
+    let widths = new Set()
+    lines.forEach(line=>widths.add(line.scrollWidth))
+    let max = Math.max(...widths)
+    lines.forEach(line => { line.style.width = max + 'px' })
+  })
+  // 获取代码块内容
+  document.querySelectorAll('.post-content figure.highlight .tools').forEach(e=>{
+    e.onclick = function() {
+      console.log(e.previousSibling.innerText.replace(/(\n[\s\t]*\r*\n)/g, '\n').replace(/^[\n\r\n\t]*|[\n\r\n\t]*$/g, ''))
+    }
+  })
+
+  ;(function initLocalSearch(){
+    var input = document.getElementById('local-search-input')
+    var results = document.getElementById('local-search-results')
+    if (!input || !results) return
+
+    var searchPath = '/search.json'
+    var cache = null
+    var loading = false
+
+    function stripHtml(html) {
+      return String(html).replace(/<[^>]*>/g, ' ')
+    }
+
+    function normalize(text) {
+      return String(text || '').toLowerCase()
+    }
+
+    function loadData(cb) {
+      if (cache) return cb(cache)
+      if (loading) return
+      loading = true
+      fetch(searchPath).then(function(res){
+        return res.json()
+      }).then(function(data){
+        cache = data || []
+        loading = false
+        cb(cache)
+      }).catch(function(){
+        loading = false
+      })
+    }
+
+    function render(list, query) {
+      if (!list.length) {
+        results.innerHTML = '<div class="search-snippet">暂无结果</div>'
+        results.style.display = 'block'
+        return
+      }
+      var max = 10
+      var items = list.slice(0, max).map(function(item){
+        var title = item.title || 'Untitled'
+        var content = stripHtml(item.content || '')
+        var idx = normalize(content).indexOf(query)
+        var snippet = ''
+        if (idx >= 0) {
+          snippet = content.slice(Math.max(0, idx - 30), idx + 60)
+        } else {
+          snippet = content.slice(0, 90)
+        }
+        return '<li><a href="' + item.url + '"><span class="search-title">' +
+          title + '</span><span class="search-snippet">' + snippet +
+          '</span></a></li>'
+      }).join('')
+      results.innerHTML = '<ul>' + items + '</ul>'
+      results.style.display = 'block'
+    }
+
+    function search(query) {
+      var q = normalize(query).trim()
+      if (q.length < 2) {
+        results.style.display = 'none'
+        results.innerHTML = ''
+        return
+      }
+      loadData(function(data){
+        var list = data.filter(function(item){
+          var title = normalize(item.title)
+          var content = normalize(stripHtml(item.content))
+          return title.indexOf(q) >= 0 || content.indexOf(q) >= 0
+        })
+        render(list, q)
+      })
+    }
+
+    input.addEventListener('input', function(){
+      search(input.value)
+    })
+    document.addEventListener('click', function(e){
+      if (!results.contains(e.target) && e.target !== input) {
+        results.style.display = 'none'
+      }
+    })
+  })()
+
+})
+if (window.jQuery) {
+  $("#comment_go").click(function(){
+    $("#comments").fadeIn(1000);
+  });
+
+  $('[data-toggle=tooltip]').tooltip();
+  $("#outcomment").click(function(){
+    $("#comments").fadeIn(1000);
+  });
+}
+</script>
+
+</body>
+</html>
