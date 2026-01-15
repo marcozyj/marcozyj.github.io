@@ -632,31 +632,34 @@ a[target="_blank"]:hover::before {
   width: -moz-fit-content;
   width: -webkit-fit-content;
   padding-bottom: 0;
-  background-color: rgba(238, 238, 238, 0.5);
-  box-shadow: 1px 2px 3px rgba(221, 221, 221, 0.8);
-  border-radius: 5px;
-  overflow: auto;
+  background-color: #f7f9fc;
+  box-shadow: 0 14px 30px rgba(30, 60, 90, 0.08);
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
 }
 .post-content figure.highlight::after {
   font-family: Monaco, "Source Code Pro", Consolas, Menlo, monospace, sans-serif;
   width: 100%;
-  font-size: 1.2rem;
-  height: 2em;
+  font-size: 1.1rem;
+  height: 2.4em;
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
-  border-radius: 5px 5px 0 0;
-  padding: 2px 8px;
-  font-weight: bold;
-  color: #b1b1b1;
-  background: #292d3e;
+  border-radius: 10px 10px 0 0;
+  padding: 6px 12px;
+  font-weight: 600;
+  color: #425466;
+  background: linear-gradient(135deg, #eaf2ff 0%, #eefbf4 100%);
+  border-bottom: 1px solid #e2e8f0;
+  letter-spacing: 0.04em;
   content: attr(data-language);
 }
 .post-content figure.highlight pre {
   counter-reset: gutter;
   margin: 0;
-  padding: 2em 0 0 0;
+  padding: 2.6em 0 0 0;
   font-size: 1.2rem;
   line-height: 0;
   border-radius: initial;
@@ -664,15 +667,15 @@ a[target="_blank"]:hover::before {
 }
 .post-content figure.highlight pre .line {
   display: block;
-  height: 2.5rem;
-  font-size: 1.5rem;
-  line-height: 2.5rem;
-  letter-spacing: 0.1rem;
+  height: 2.2rem;
+  font-size: 1.35rem;
+  line-height: 2.2rem;
+  letter-spacing: 0.04rem;
   width: fit-content;
   min-width: 100%;
 }
 .post-content figure.highlight pre .line:hover {
-  background-color: rgba(255, 255, 255, .125);
+  background-color: rgba(76, 118, 224, 0.08);
 }
 .post-content figure.highlight pre .line::before {
   counter-increment: gutter;/* 增加计数器值 */
@@ -692,6 +695,65 @@ a[target="_blank"]:hover::before {
   content: "";
   padding-right: 8px;
 }
+/* Hexo 自带行号是 table 结构，避免重复生成伪行号 */
+.post-content figure.highlight table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.post-content figure.highlight table .line::before,
+.post-content figure.highlight table .line:nth-child(-n+9)::before {
+  content: none !important;
+  counter-increment: none !important;
+  padding: 0 !important;
+}
+.post-content figure.highlight table td.gutter {
+  padding: 0;
+  text-align: right;
+  user-select: none;
+  background: #eff4fa;
+  color: #94a3b8;
+  border-right: 1px solid #e2e8f0;
+}
+.post-content figure.highlight table td.gutter pre {
+  padding: 2.6em 10px 0 10px;
+}
+.post-content figure.highlight table td.code pre {
+  padding: 2.6em 12px 0 12px;
+  color: #1f2937;
+}
+.post-content figure.highlight table td.code .line::before {
+  content: none !important;
+  display: none !important;
+}
+.post-content figure.highlight table td.gutter .line::before,
+.post-content figure.highlight table td.gutter .line:nth-child(-n+9)::before {
+  content: none !important;
+  display: none !important;
+}
+.post-content figure.highlight .code-copy {
+  position: absolute;
+  top: 2px;
+  right: 10px;
+  z-index: 3;
+  border: 1px solid #d7e1ec;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.2;
+  color: #3b4a5a;
+  background: rgba(240, 245, 252, 0.9);
+  cursor: pointer;
+  opacity: 0.85;
+  transition: opacity 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.post-content figure.highlight:hover .code-copy {
+  opacity: 1;
+  background: rgba(231, 240, 251, 0.95);
+  border-color: #c9d7e6;
+}
+.post-content figure.highlight .code-copy:active {
+  transform: translateY(1px);
+}
 /* 滚动条样式来自于 https://i.chainwon.com/ */
 .post-content figure.highlight pre::-webkit-scrollbar {
   width: 8px;
@@ -699,11 +761,60 @@ a[target="_blank"]:hover::before {
 }
 .post-content figure.highlight pre::-webkit-scrollbar-thumb {
   border-radius: 8px;
-  background-color: rgba(105, 76, 164, 0.4);
-  transition: .7s linear
+  background-color: rgba(120, 138, 160, 0.35);
+  transition: .2s ease;
 }
 .post-content figure.highlight pre::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(105, 76, 164, 0.8);
+  background-color: rgba(120, 138, 160, 0.6);
+}
+.post-content figure.highlight .code {
+  background: transparent;
+}
+.post-content figure.highlight .code .comment,
+.post-content figure.highlight .code .quote {
+  color: #7c8aa0;
+  font-style: italic;
+}
+.post-content figure.highlight .code .keyword,
+.post-content figure.highlight .code .selector-tag,
+.post-content figure.highlight .code .meta {
+  color: #5b6ee1;
+  font-weight: 600;
+}
+.post-content figure.highlight .code .string,
+.post-content figure.highlight .code .attr-value {
+  color: #2f855a;
+}
+.post-content figure.highlight .code .number,
+.post-content figure.highlight .code .literal {
+  color: #d97706;
+}
+.post-content figure.highlight .code .type,
+.post-content figure.highlight .code .built_in {
+  color: #0f766e;
+}
+.post-content figure.highlight .code .title,
+.post-content figure.highlight .code .function_ {
+  color: #2563eb;
+}
+.post-content figure.highlight .code .params,
+.post-content figure.highlight .code .variable {
+  color: #475569;
+}
+.post-content figure.highlight .code .attribute,
+.post-content figure.highlight .code .attr-name {
+  color: #7c3aed;
+}
+.post-content figure.highlight .code .subst {
+  color: #1f2937;
+}
+.post-content figure.highlight .code .addition {
+  color: #15803d;
+  background: rgba(21, 128, 61, 0.08);
+}
+.post-content figure.highlight .code .deletion {
+  color: #b91c1c;
+  background: rgba(185, 28, 28, 0.08);
 }
 .post-content figure.highlight .tools {
   display: none;

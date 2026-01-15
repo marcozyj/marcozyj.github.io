@@ -30,6 +30,9 @@
 <link rel="stylesheet" href="/fonts/material-design-iconic-font.min.css">
 
     
+<link rel="stylesheet" href="/css/katex.min.css">
+
+    
 <link rel="stylesheet" href="/css/mori.css">
 
     
@@ -68,6 +71,8 @@
           <ul class="tags-list">
           
             
+              <a href="/tags/DSP/">DSP</a>
+            
           
           </ul>
         </div>
@@ -98,9 +103,9 @@
                     
                       <div class="arc-t">
                         <div class="arc-tile">
-                          <small><a href="/2026/01/12/hello-world/" target="_blank">Hello World</a></small>
+                          <small><a href="/2026/01/14/%E6%B5%8B%E8%AF%95/" target="_blank">测试</a></small>
                           <br>
-                          <span class="arc-date">2026-01-12</span>
+                          <span class="arc-date">2026-01-14</span>
                         </div>
                       </div>
                     
@@ -188,6 +193,53 @@ document.addEventListener('DOMContentLoaded', function() {
     let max = Math.max(...widths)
     lines.forEach(line => { line.style.width = max + 'px' })
   })
+  ;(function initCodeCopy(){
+    function copyText(text) {
+      if (!text) return Promise.reject()
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text)
+      }
+      return new Promise(function(resolve, reject){
+        var textarea = document.createElement('textarea')
+        textarea.value = text
+        textarea.setAttribute('readonly', '')
+        textarea.style.position = 'fixed'
+        textarea.style.opacity = '0'
+        document.body.appendChild(textarea)
+        textarea.select()
+        try {
+          var ok = document.execCommand('copy')
+          document.body.removeChild(textarea)
+          ok ? resolve() : reject()
+        } catch (err) {
+          document.body.removeChild(textarea)
+          reject(err)
+        }
+      })
+    }
+
+    document.querySelectorAll('.post-content figure.highlight').forEach(function(figure){
+      if (figure.querySelector('.code-copy')) return
+      var btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'code-copy'
+      btn.textContent = '复制'
+      btn.addEventListener('click', function(){
+        var codeCell = figure.querySelector('td.code')
+        var pre = figure.querySelector('pre')
+        var text = codeCell ? codeCell.innerText : (pre ? pre.innerText : '')
+        text = String(text || '').replace(/\n+$/, '')
+        copyText(text).then(function(){
+          btn.textContent = '已复制'
+          setTimeout(function(){ btn.textContent = '复制' }, 1200)
+        }).catch(function(){
+          btn.textContent = '失败'
+          setTimeout(function(){ btn.textContent = '复制' }, 1200)
+        })
+      })
+      figure.appendChild(btn)
+    })
+  })()
   // 获取代码块内容
   document.querySelectorAll('.post-content figure.highlight .tools').forEach(e=>{
     e.onclick = function() {
